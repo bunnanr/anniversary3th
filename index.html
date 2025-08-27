@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/3aniv.png">
+    <title>Happy Anniversary</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #484848 0%, #484847 100%);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Halaman 1 Styles */
+        #page1 {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            transition: opacity 0.5s ease;
+        }
+
+        .container {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(50, 50, 50, 0.1);
+            max-width: 90%;
+        }
+
+        .happy {
+            font-size: 100px;
+            font-weight: bold;
+            line-height: 1;
+            color: #e91e63;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+        }
+
+        .anniv {
+            font-family: "Courier New", monospace;
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin: 15px 0;
+        }
+
+        .slider-container {
+            margin-top: 40px;
+            width: 100%;
+            position: relative;
+        }
+
+        .slider {
+            position: relative;
+            width: 280px;
+            height: 60px;
+            background: #e0e0e0;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin: 0 auto;
+            font-size: 16px;
+            font-weight: bold;
+            color: #555;
+            overflow: hidden;
+            user-select: none;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .slider span {
+            position: absolute;
+            left: 70px;
+            z-index: 1;
+            transition: opacity 0.3s;
+        }
+
+        .knob {
+            position: absolute;
+            left: 5px;
+            top: 5px;
+            width: 50px;
+            height: 50px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            cursor: pointer;
+            z-index: 2;
+            transition: all 0.3s ease;
+            touch-action: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .knob.done {
+            background: #e91e63;
+            left: calc(100% - 55px);
+        }
+
+        .slider-track {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            border-radius: 30px;
+            transition: width 0.3s ease;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .message.show {
+            opacity: 1;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #e91e63;
+            opacity: 0;
+            z-index: 1000;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Halaman 2 Styles */
+        #page2 {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #e91e63;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #e91e63;
+        }
+
+        .hero {
+            padding: 4rem 2rem;
+            text-align: center;
+            background: linear-gradient(rgba(38, 38, 38, 0.7), rgba(40, 40, 40, 0.7));
+            color: #fff;
+            margin: 20px 0;
+            border-radius: 15px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1.2rem;
+            border-radius: 10px;
+            min-width: 100px;
+            backdrop-filter: blur(5px);
+        }
+
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section {
+            padding: 3rem 2rem;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(52, 51, 51, 0.1);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #333;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: #e91e63;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--black);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: black;
+            /* ganti hitam biar kelihatan */
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            z-index: -1;
+        }
+
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background-color: var(--white);
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 30px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-date {
+            font-weight: bold;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--white);
+            top: 15px;
+            right: -10px;
+            transform: rotate(45deg);
+            box-shadow: 1px -1px 1px rgba(0, 0, 0, 0.1);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -10px;
+            right: auto;
+        }
+
+
+        /* --- Tambahan untuk Gallery --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            width: 100%;
+            padding-top: 75%;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            background: #fff;
+        }
+
+        .gallery-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: transform 0.6s ease;
+        }
+
+        /* Efek zoom */
+        .gallery-item:hover img {
+            transform: scale(1.15);
+        }
+
+        /* Overlay teks saat hover */
+        .gallery-item::after {
+            content: attr(data-caption);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            font-size: 14px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(100%);
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 9999;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+        }
+
+
+
+        .love-calculator {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .love-input {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        input {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 100%;
+            max-width: 200px;
+        }
+
+        button {
+            display: block;
+            /* jadi elemen blok */
+            margin: 20px auto;
+            /* auto kiri-kanan = center */
+            padding: 10px 20px;
+            background: #4f4f4f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s ease;
+
+        }
+
+        button:hover {
+            background-color: #050505;
+        }
+
+        .love-result {
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .love-percentage {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #101010;
+            margin: 1rem 0;
+        }
+
+        .back-btn {
+            display: block;
+            margin: 2rem auto;
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #000;
+        }
+
+        /* Kado Interaktif */
+        #gift-section {
+            text-align: center;
+            margin: 50px 0;
+        }
+
+        /* Gift wrapper */
+        .gift {
+            position: relative;
+            width: 180px;
+            height: 150px;
+            margin: 40px auto;
+            perspective: 800px;
+            cursor: pointer;
+        }
+
+        /* Kotak kado */
+
+
+
+        /* Tutup kado */
+        .lid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 180px;
+            height: 50px;
+            background: #ff4d4d;
+            border-radius: 6px 6px 0 0;
+            transform-origin: bottom center;
+            transition: transform 1s ease;
+            z-index: 2;
+        }
+
+        .lid::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            background: #fff;
+        }
+
+        /* Surat di dalam kado */
+
+        .letter {
+            position: fixed;
+            /* agar bisa menutupi layar dan berada di depan */
+            top: 50%;
+            left: 50%;
+            width: 80vw;
+            /* lebar 80% layar */
+            max-width: 600px;
+            /* opsional, supaya tidak terlalu besar di layar lebar */
+            height: auto;
+            background: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transform: translate(-50%, -50%) scale(0.5);
+            opacity: 0;
+            transition: all 1s ease;
+            z-index: 9999;
+            /* pastikan di atas kado */
+        }
+
+
+
+        .letter h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #d6336c;
+            font-style: bold;
+        }
+
+        .letter p {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .letter span {
+            font-size: 15px;
+            font-style: bold;
+            position: block;
+        }
+
+        /* Efek saat kado dibuka */
+        .gift.open .lid {
+            transform: rotateX(160deg);
+        }
+
+        .gift.open .letter {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            /* tampil di tengah dengan ukuran normal */
+        }
+
+        .box svg {
+            box-shadow: #333;
+        }
+
+        /* gift button */
+        #giftBtn {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #7a7a7a;
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 12px;
+            transition: 0.3s;
+        }
+
+        #giftBtn:hover {
+            background: #555;
+        }
+
+        /* Overlay modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Box modal */
+        .modal-box {
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            text-align: center;
+            width: 250px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.3s ease;
+        }
+
+        
+        .modal-box h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .modal-box input {
+            padding: 8px;
+            width: 100%;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .modal-box button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            background: #7a7a7a;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .modal-box button:hover {
+            background: #555;
+        }
+
+
+        /* Music Controls */
+        .music-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+
+        .music-controls i {
+            font-size: 24px;
+            color: #e91e63;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #121212;
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        /* Responsive Styles */
+        @media screen and (max-width: 768px) {
+            .happy {
+                font-size: 70px;
+            }
+
+            .nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+            }
+
+            .nav-links li {
+                margin: 0 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .countdown-item {
+                min-width: 80px;
+                padding: 1rem;
+            }
+
+            .countdown-number {
+                font-size: 1.5rem;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-content::after {
+                left: -10px;
+                right: auto;
+            }
+            
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Halaman 1 -->
+    <div id="page1">
+        <div class="container">
+            <div class="happy">
+                H<br>A<br>P<br>P<br>Y
+            </div>
+            <div class="anniv">
+                <p>ANNIVERSARY</p>
+                <p>3rd</p>
+            </div>
+
+            <!-- Slider -->
+            <div class="slider-container">
+                <div class="slider" id="slider">
+                    <div class="slider-track" id="slider-track"></div>
+                    <span id="slider-text">SLIDE →</span>
+                    <div class="knob" id="knob">❤</div>
+                </div>
+            </div>
+
+            <div class="message" id="message">Taking you to our memories...</div>
+        </div>
+    </div>
+
+    <!-- Halaman 2 -->
+    <div id="page2">
+
+
+        <section id="home" class="hero">
+            <h1>1095 Days Together</h1>
+
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="years">3</span>
+                    <span class="countdown-label">Tahun</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">1095</span>
+                    <span class="countdown-label">Hari</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">26280</span>
+                    <span class="countdown-label">Jam</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">1576800</span>
+                    <span class="countdown-label">Menit</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">1576800</span>
+                    <span class="countdown-label">detik</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline" class="section">
+            <h2 class="section-title">Our Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari Pertama</div>
+                        <p>Tepat pada tanggal 1 agustus hari ini tahun 2025, aku bingung membuat konsep kaya gimana
+                            belum nemuin tema atau opsi apapun yang lainnya.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke -2</div>
+                        <p>"sekarang aku udah ada gambaran nih sayang buat bikin ini tapi masi bingung mulainya, soalnya
+                            yang dikepala aku isinya mikirin kamu teruss."</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke - 3</div>
+                        <p>"aku masi bingung buat mulainya pikiran aku hanya takut kehilangan kamu."</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke - 4</div>
+                        <p>"bagaimana ini mulainya aku bingung??."</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke - 5</div>
+                        <p>"aku udaa mulai nih sayang udaa kepikiran."</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 6</div>
+                        <p>“proses membuat sayang”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 7</div>
+                        <p>“proses membuat sayang”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 8</div>
+                        <p>“proses membuat sayang”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 9</div>
+                        <p>“proses membuat sayang”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 10</div>
+                        <p>“proses membuat sayang”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 11</div>
+                        <p>“proses membuat sayang”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 12</div>
+                        <p>“proses membuat sayang”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 13</div>
+                        <p>“proses membuat sayang”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 14</div>
+                        <p>“proses membuat sayang”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 15</div>
+                        <p>“proses membuat sayang”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 16</div>
+                        <p>“proses membuat sayang”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 17</div>
+                        <p>“proses membuat sayang”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 18</div>
+                        <p>“proses membuat sayang”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 19</div>
+                        <p>“proses membuat sayang”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 20</div>
+                        <p>“proses membuat sayang”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 21</div>
+                        <p>“aku pusing sayang bingung giman lagi”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 22</div>
+                        <p>“masii pusing”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 23</div>
+                        <p>“.aku coba lagii yaa demi kamu ini”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 24</div>
+                        <p>“aku minta bantuan temen karna aku lieur”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 25</div>
+                        <p>“udaa selesai tinggal mau minta foto kamu”</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Hari ke- 26</div>
+                        <p>“yeayyyy akhirnyaaa”</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="section">
+            <h2 class="section-title">Memories</h2>
+            <div class="gallery">
+                <div class="gallery-item" data-caption="First Pangandaran">
+                    <img src="img/foto1.jpeg" alt="Memory 1">
+                </div>
+                <div class="gallery-item" data-caption="With Bestfriend">
+                    <img src="img/foto4.jpeg" alt="Memory 2">
+                </div>
+                <div class="gallery-item" data-caption="With Bestfriend">
+                    <img src="img/foto2.jpeg" alt="Memory 3">
+                </div>
+                <div class="gallery-item" data-caption="With Cousin">
+                    <img src="img/foto3.jpeg" alt="Memory 4">
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="lightbox">
+            <span class="lightbox-close" id="lightboxClose">&times;</span>
+            <img src="" alt="Preview" id="lightboxImg">
+        </div>
+
+
+
+
+        <section id="message" class="section">
+            <h2 class="section-title">For You</h2>
+            <div class="message-container">
+                <p class="message-text"></p>
+                <div class="signature"></div>
+
+                <!-- Kado Interaktif -->
+                <div class="gift" onclick="this.classList.toggle('open')">
+                    <div class="box">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black">
+                            <path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.31 
+               0-2.42.84-2.83 2h-.34C11.42 2.84 10.31 2 9 2 7.34 
+               2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.1 0-2 .9-2 
+               2v2c0 1.1.9 2 2 2v9c0 1.1.9 2 2 
+               2h12c1.1 0 2-.9 2-2v-9c1.1 0 
+               2-.9 2-2V8c0-1.1-.9-2-2-2zm-5-1c0 
+               .55-.45 1-1 1h-2V4h2c.55 0 1 .45 
+               1 1zM9 4h2v2H9c-.55 0-1-.45-1-1s.45-1 
+               1-1zm-5 5V8h7v2H4zm2 
+               11v-9h5v9H6zm7 0v-9h5v9h-5zm7-11h-7V8h7v2z" />
+                        </svg>
+                    </div>
+
+                    <div class="letter">
+                        <h3>💌 Surat Untukmu</h3>
+                        <h4>"Selamat anniversary yang ke-3, cintaku."</h4>
+                        <p>
+                            Tiga tahun bukanlah waktu yang singkat, begitu banyak cerita, tawa, bahkan air mata yang
+                            sudah kita lewati bersama. Ada saat-saat kita hampir menyerah, ada waktu kita diuji dengan
+                            jarak, ego, dan keadaan yang tidak selalu mudah. Tapi semua itu justru membuatku semakin
+                            yakin, bahwa bersamamu adalah pilihan terbaik dalam hidupku.
+
+                            Terima kasih sudah bertahan, terima kasih sudah tetap menggenggam tanganku meski jalan kita
+                            berliku. Kamu bukan hanya pasangan, tapi juga rumah tempat aku pulang, sahabat tempat aku
+                            bercerita, dan doa yang selalu aku panjatkan setiap malam.
+
+                            Semoga tiga tahun ini menjadi pondasi yang kokoh untuk tahun-tahun berikutnya. Aku berdoa
+                            semoga cinta kita selalu diberkahi Tuhan, semakin dewasa, semakin kuat, dan membawa
+                            kebahagiaan yang tidak pernah habis. Semoga langkah kita selalu sejalan, dan suatu hari
+                            nanti, semua impian yang kita rangkai bisa kita wujudkan bersama.
+                        </p>
+                        <h4>Aku mencintaimu, hari ini, besok, dan selamanya." ❤️✨</h4>
+
+                        <span>
+                            <a href="#" id="giftBtn"
+                                style="display:inline-block; padding:8px 16px; background:#515050; color:#fff; border-radius:8px; text-decoration:none;">
+                                manggga nyanggakeun besekna 🎁
+                            </a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="modal-overlay" id="modal" style="
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.6); display:none; justify-content:center; align-items:center;
+">
+            <div class="modal-box" style="
+    background:#fff; padding:20px 30px; border-radius:12px; text-align:center; width:300px;
+  ">
+                <h3>Lebetkeun heula kode na 😊 (clue- tanggal bahagia)</h3>
+                <input type="password" id="kodeInput" placeholder="kode na"
+                    style="padding:8px; width:100%; margin-bottom:15px; border:1px solid #ccc; border-radius:6px;">
+                <br>
+                <button onclick="cekKode()" style="
+      padding:8px 16px; border:none; border-radius:6px; background:#7a7a7a; color:#fff; cursor:pointer;
+    ">OK</button>
+            </div>
+        </div>
+
+
+        <!-- Music Controls -->
+        <div class="music-controls" id="musicToggle">
+            <i class="fas fa-volume-up"></i>
+        </div>
+
+        <footer>
+            <p>Made with ❤️ for Our 3rd Anniversary</p>
+            <p>© 2022 - 1095 Days Together</p>
+        </footer>
+        <button class="back-btn" onclick="goBackToPage1()">Kembali</button>
+    </div>
+
+
+
+    <!-- Audio -->
+    <audio id="bg-music" loop>
+        <source src="lagu.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+
+    <script>
+        // Elemen DOM
+        const page1 = document.getElementById("page1");
+        const page2 = document.getElementById("page2");
+        const slider = document.getElementById("slider");
+        const knob = document.getElementById("knob");
+        const sliderTrack = document.getElementById("slider-track");
+        const sliderText = document.getElementById("slider-text");
+        const music = document.getElementById("bg-music");
+        const musicToggle = document.getElementById("musicToggle");
+        const musicIcon = musicToggle.querySelector("i");
+        const message = document.getElementById("message");
+
+        // Variabel state
+        let isDragging = false;
+        let finished = false;
+        let sliderWidth = slider.offsetWidth - knob.offsetWidth;
+        let isMusicPlaying = false;
+        let isMusicMuted = false;
+
+        // countdown
+        function updateCountdown() {
+            // Ganti sesuai tanggal jadian kalian (format: YYYY, MM-1, DD)
+            const startDate = new Date(2022, 7, 28); // 1 Agustus 2022 (ingat: bulan dimulai dari 0 → 7 = Agustus)
+            const now = new Date();
+
+            // Hitung selisih waktu (ms → detik)
+            let diff = Math.floor((now - startDate) / 1000);
+
+            const years = Math.floor(diff / (365 * 24 * 60 * 60));
+            diff -= years * 365 * 24 * 60 * 60;
+
+            const days = Math.floor(diff / (24 * 60 * 60));
+            diff -= days * 24 * 60 * 60;
+
+            const hours = Math.floor(diff / 3600);
+            diff -= hours * 3600;
+
+            const minutes = Math.floor(diff / 60);
+
+            const seconds = diff % 60;
+
+            // Update ke elemen HTML
+            document.getElementById("years").textContent = years;
+            document.getElementById("days").textContent = days;
+            document.getElementById("hours").textContent = hours;
+            document.getElementById("minutes").textContent = minutes;
+            document.getElementById("seconds").textContent = seconds;
+        }
+
+        // Update countdown setiap 1 detik
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Inisialisasi
+        function init() {
+            // Reset slider ke posisi awal setiap kali halaman dimuat
+            resetSlider();
+
+            // Event listener untuk kontrol musik
+            musicToggle.addEventListener('click', toggleMusic);
+
+            // Event mouse untuk slider
+            knob.addEventListener("mousedown", startDrag);
+            document.addEventListener("mouseup", endDrag);
+            document.addEventListener("mousemove", duringDrag);
+
+            // Event touch untuk slider
+            knob.addEventListener("touchstart", startDrag);
+            document.addEventListener("touchend", endDrag);
+            document.addEventListener("touchmove", duringDrag);
+
+            // Cek status mute dari localStorage
+            const musicMuted = localStorage.getItem("musicMuted") === "true";
+            if (musicMuted) {
+                music.muted = true;
+                musicIcon.classList.remove('fa-volume-up');
+                musicIcon.classList.add('fa-volume-mute');
+                isMusicMuted = true;
+            }
+        }
+
+        // Fungsi untuk reset slider ke posisi awal
+        function resetSlider() {
+            finished = false;
+            knob.classList.remove("done");
+            sliderText.style.opacity = "1";
+            knob.style.left = "5px";
+            sliderTrack.style.width = "0";
+        }
+
+        // Fungsi untuk toggle musik
+        function toggleMusic() {
+            if (isMusicMuted) {
+                // Unmute musik
+                music.muted = false;
+                musicIcon.classList.remove('fa-volume-mute');
+                musicIcon.classList.add('fa-volume-up');
+                isMusicMuted = false;
+                localStorage.setItem("musicMuted", "false");
+            } else {
+                // Mute musik
+                music.muted = true;
+                musicIcon.classList.remove('fa-volume-up');
+                musicIcon.classList.add('fa-volume-mute');
+                isMusicMuted = true;
+                localStorage.setItem("musicMuted", "true");
+            }
+        }
+
+        // Fungsi untuk memutar musik
+        function playMusic() {
+            const playPromise = music.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    isMusicPlaying = true;
+                    musicIcon.classList.remove('fa-volume-mute');
+                    musicIcon.classList.add('fa-volume-up');
+                    isMusicMuted = false;
+                }).catch(err => {
+                    console.log("Autoplay blocked:", err);
+                    // Tampilkan pesan bahwa musik tidak dapat diputar
+                    message.textContent = "Click anywhere to enable music";
+                    message.classList.add('show');
+
+                    // Tambahkan event listener untuk memutar musik saat pengguna mengklik
+                    document.body.addEventListener('click', enableAudio);
+                });
+            }
+        }
+
+        // Fungsi untuk mengaktifkan audio setelah interaksi pengguna
+        function enableAudio() {
+            music.play().then(() => {
+                console.log("Music started after user interaction");
+                message.classList.remove('show');
+                isMusicPlaying = true;
+                document.body.removeEventListener('click', enableAudio);
+            }).catch(err => {
+                console.log("Still unable to play music:", err);
+            });
+        }
+
+        // Fungsi untuk slider
+        function startDrag(e) {
+            if (finished) return;
+            isDragging = true;
+
+            // Prevent default untuk touch events
+            if (e.type === 'touchstart') {
+                e.preventDefault();
+            }
+
+            knob.style.transition = 'none';
+            sliderTrack.style.transition = 'none';
+
+            // Mulai putar musik saat slider mulai digeser
+            if (!isMusicPlaying) {
+                playMusic();
+            }
+        }
+
+        function endDrag() {
+            if (!isDragging || finished) return;
+            isDragging = false;
+
+            knob.style.transition = 'all 0.3s ease';
+            sliderTrack.style.transition = 'width 0.3s ease';
+
+            const currentPos = parseInt(knob.style.left || 0);
+            if (currentPos < sliderWidth - 10) {
+                knob.style.left = "5px";
+                sliderTrack.style.width = "0";
+            }
+        }
+
+        function duringDrag(e) {
+            if (!isDragging || finished) return;
+
+            let clientX = e.clientX || (e.touches && e.touches[0].clientX);
+            if (!clientX) return;
+
+            let rect = slider.getBoundingClientRect();
+            let x = clientX - rect.left - (knob.offsetWidth / 2);
+
+            if (x < 5) x = 5;
+            if (x > sliderWidth) x = sliderWidth;
+
+            knob.style.left = x + "px";
+
+            // Update track fill
+            const fillWidth = ((x - 5) / sliderWidth) * 100;
+            sliderTrack.style.width = fillWidth + '%';
+
+            if (x >= sliderWidth - 2) {
+                finished = true;
+                knob.classList.add("done");
+                sliderText.style.opacity = "0";
+
+                // Simpan status musik
+                localStorage.setItem("musicPlaying", "true");
+                localStorage.setItem("musicMuted", isMusicMuted.toString());
+
+                showConfetti();
+                message.classList.add('show');
+
+                // ⏳ Delay lalu pindah ke halaman 2
+                setTimeout(showPage2, 1500);
+            }
+        }
+
+        // Fungsi untuk menampilkan halaman 2
+        function showPage2() {
+            page1.style.opacity = "0";
+            setTimeout(() => {
+                page1.style.display = "none";
+                page2.style.display = "block";
+                setTimeout(() => {
+                    page2.style.opacity = "1";
+                }, 50);
+            }, 500);
+        }
+
+        // Fungsi untuk kembali ke halaman 1
+        function goBackToPage1() {
+            page2.style.opacity = "0";
+            setTimeout(() => {
+                page2.style.display = "none";
+                page1.style.display = "flex";
+                setTimeout(() => {
+                    page1.style.opacity = "1";
+
+                    // Reset slider saat kembali ke halaman 1
+                    resetSlider();
+                }, 50);
+            }, 500);
+        }
+
+        // Fungsi untuk membuat konfeti
+        function showConfetti() {
+            for (let i = 0; i < 50; i++) {
+                createConfetti();
+            }
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+
+            // Warna acak
+            const colors = ['#e91e63', '#ff9a9e, #fad0c4', '#ff4081', '#f50057'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.backgroundColor = randomColor;
+
+            // Posisi acak
+            const startPositionX = Math.random() * window.innerWidth;
+            confetti.style.left = startPositionX + 'px';
+            confetti.style.top = '-10px';
+
+            // Ukuran acak
+            const size = Math.random() * 10 + 5;
+            confetti.style.width = size + 'px';
+            confetti.style.height = size + 'px';
+
+            document.body.appendChild(confetti);
+
+            // Animasi
+            const animationDuration = Math.random() * 3000 + 2000;
+            confetti.style.animation = `fadeOut ${animationDuration}ms forwards`;
+
+            // Hapus elemen setelah animasi selesai
+            setTimeout(() => {
+                confetti.remove();
+            }, animationDuration);
+        }
+
+        // Fungsi kalkulator cinta
+        function calculateLove() {
+            const name1 = document.getElementById("name1").value.trim();
+            const name2 = document.getElementById("name2").value.trim();
+
+            if (!name1 || !name2) {
+                document.getElementById("lovePercentage").innerText = "0%";
+                document.getElementById("loveMessage").innerText = "Masukkan nama kalian untuk melihat hasil!";
+                return;
+            }
+
+            // Generate persentase acak antara 80-100%
+            const percentage = Math.floor(Math.random() * 21) + 80;
+            document.getElementById("lovePercentage").innerText = percentage + "%";
+
+            // Pesan berdasarkan persentase
+            let message = "";
+            if (percentage >= 95) {
+                message = "Kalian adalah pasangan yang sempurna! ❤️";
+            } else if (percentage >= 85) {
+                message = "Kalian sangat cocok bersama! 💕";
+            } else {
+                message = "Kalian cukup cocok sebagai pasangan! 💖";
+            }
+
+            document.getElementById("loveMessage").innerText = `${name1} ❤️ ${name2}: ${message}`;
+
+        }
+        // Fungsi untuk lightbox gallery
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+        const lightboxClose = document.getElementById("lightboxClose");
+
+        document.querySelectorAll(".gallery-item img").forEach(img => {
+            img.addEventListener("click", () => {
+                lightbox.classList.add("active");
+                lightboxImg.src = img.src;
+            });
+        });
+
+        lightboxClose.addEventListener("click", () => {
+            lightbox.classList.remove("active");
+        });
+
+        lightbox.addEventListener("click", (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove("active");
+            }
+        });
+        // Fungsi untuk membuka kado
+
+        function openGift() {
+            document.getElementById("letter").classList.add("active");
+        }
+        // Fungsi untuk memasukkan sandi
+        const modal = document.getElementById("modal");
+        const giftBtn = document.getElementById("giftBtn");
+        const kodeRahasia = "27082022"; // ganti sesuai keinginanmu
+        const hadiahLink = "https://www.bing.com/images/search?view=detailV2&ccid=doDfHy%2fN&id=AF3B4E30703AF5ABD5258CA2D34A77DD89941939"; // link hadiah
+
+        giftBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            modal.style.display = "flex";
+        });
+
+        function cekKode() {
+            const userKode = document.getElementById("kodeInput").value;
+            if (userKode === kodeRahasia) {
+                modal.style.display = "none";
+                window.open(hadiahLink, "_blank");
+            } else {
+                alert("duuh ,piraku teu emut ,cobi emut deui😊");
+            }
+        }
+
+        // klik luar modal untuk tutup
+        window.onclick = function (e) {
+            if (e.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+
+
+        // Inisialisasi aplikasi
+        window.addEventListener('load', init);
+    </script>
+</body>
+
+</html>
